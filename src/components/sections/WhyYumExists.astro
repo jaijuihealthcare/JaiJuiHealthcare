@@ -1,0 +1,62 @@
+---
+import WaveDivider from '@components/ui/WaveDivider.astro';
+import RotatingSeal from '@components/ui/RotatingSeal.astro';
+import { PhilosophyCardsResponsive } from '@components/islands/ResponsiveSwipers';
+import { PHILOSOPHY_CARDS } from '@data/sections';
+---
+
+<section id="why-yum-exists" class="relative z-20">
+  <!-- Sits OUTSIDE bg-[#f3f1ea] so its transparent wave valleys reveal the #ffffff white section above! -->
+  <WaveDivider variant="scallop-wave-top" />
+
+  <div class="bg-[#f3f1ea]">
+    <div class="yum-container py-12 md:py-[72px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div
+          class="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left"
+          data-reveal="fade-up"
+        >
+          <div class="lg:hidden mb-5">
+            <RotatingSeal text="ONE PICKY CAT - ONE BETTER IDEA - " />
+          </div>
+
+          <p class="yum-eyebrow text-[#444444] mb-2.5">THE BEGINNING</p>
+          <h2 class="yum-h2 text-[#1d1d1f] mb-4">Why Yum Exists</h2>
+          <p class="text-[15.5px] md:text-[16px] text-[#444444] leading-[1.65] max-w-[510px] lg:mb-8">
+            Yum started with one picky cat and a simple belief: pet nutrition should feel clearer, safer, and easier to trust every day.
+          </p>
+
+          <div class="hidden lg:block relative pt-4 w-full">
+            <div class="mb-6">
+              <RotatingSeal text="ONE PICKY CAT - ONE BETTER IDEA - " />
+            </div>
+
+            <div class="rounded-[20px] overflow-hidden aspect-[1.35] bg-[#ece7da]">
+              <img
+                src={PHILOSOPHY_CARDS[0].image}
+                alt="Why Yum Exists"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-6 w-full min-w-0"
+          data-reveal="fade-up"
+          data-reveal-delay="80"
+        >
+          <h3 class="yum-h3 text-[#1d1d1f] mb-5 md:mb-6 text-center lg:text-left">
+            Our Philosophy
+          </h3>
+
+          <PhilosophyCardsResponsive client:visible cards={PHILOSOPHY_CARDS} />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sits OUTSIDE bg-[#f3f1ea] so its transparent wave valleys reveal the #ffffff white section below! -->
+  <WaveDivider variant="scallop-wave-bottom" />
+</section>

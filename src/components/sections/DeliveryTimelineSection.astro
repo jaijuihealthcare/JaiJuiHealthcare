@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { TimelineCarousel } from '@components/islands/TimelineCarousel';
+import { TIMELINE_SLIDES } from '@data/sections';
+---
+
+<section id="delivery-timeline" class="bg-white pt-12 pb-10 md:pt-[72px] md:pb-[48px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="SEE WHAT CHANGES" title="A Bowl That Delivers" />
+    <div data-reveal="fade-up">
+      <TimelineCarousel client:visible slides={TIMELINE_SLIDES} />
+    </div>
+  </div>
+</section>

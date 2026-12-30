@@ -1,0 +1,139 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import Button from '@components/ui/Button.astro';
+import { COMPARISON_HEADERS, COMPARISON_ROWS } from '@data/sections';
+---
+
+<section id="comparison-section" class="bg-white pt-10 pb-14 md:pt-[48px] md:pb-[84px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="SIDE BY SIDE" title="See the Difference" />
+
+    <!--
+      Exact yum.nextsky.co responsive table sizing:
+      - Mobile (<768px): 520px wide scrollable table (4 x 130px columns) with compact padding
+      - Tablet & Desktop (>=768px): Fits full container width with zero horizontal overflow
+    -->
+    <div data-reveal="fade-up" class="max-w-[1140px] mx-auto">
+      <div class="overflow-x-auto pb-2">
+        <table class="w-[520px] md:w-full border-separate border-spacing-0">
+          <thead>
+            <tr>
+              <th class="w-[130px] md:w-[34%] text-left py-4 px-2.5 md:py-6 md:px-5 text-[15px] md:text-[18px] font-semibold text-[#1d1d1f] align-bottom">
+                Criteria
+              </th>
+              {COMPARISON_HEADERS.map((col) => (
+                <th
+                  class={`w-[130px] md:w-[22%] py-4 px-2 md:py-6 md:px-4 text-center align-bottom ${
+                    col.highlighted
+                      ? 'bg-[#cdd7a9] rounded-t-[16px] md:rounded-t-[20px] border-t border-x border-[#045a2f]'
+                      : ''
+                  }`}
+                >
+                  <div class="flex flex-col items-center gap-2.5 md:gap-3">
+                    <div class="w-[54px] h-[54px] md:w-[74px] md:h-[74px] rounded-full overflow-hidden border-2 border-white shadow-xs bg-[#f5f5f5]">
+                      <img
+                        src={col.image}
+                        alt={col.label}
+                        loading="lazy"
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                    <span class="text-[13.5px] md:text-[16px] font-semibold text-[#1d1d1f] leading-tight">
+                      {col.label}
+                    </span>
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {COMPARISON_ROWS.map((row, rIdx) => {
+              const isLast = rIdx === COMPARISON_ROWS.length - 1;
+              const cells = [
+                { val: row.yum, hi: true },
+                { val: row.wet, hi: false },
+                { val: row.dry, hi: false },
+              ];
+              return (
+                <tr>
+                  <td class="py-3.5 px-2.5 md:py-5 md:px-5 text-[13.5px] md:text-[15.5px] font-medium text-[#1d1d1f] border-b border-[#e5e5e5]">
+                    {row.criteria}
+                  </td>
+                  {cells.map((cell) => (
+                    <td
+                      class={`py-3.5 px-2 md:py-5 md:px-4 text-center ${
+                        cell.hi
+                          ? `bg-[#cdd7a9] border-x border-[#045a2f] ${
+                              isLast
+                                ? 'rounded-b-[16px] md:rounded-b-[20px] border-b border-b-[#045a2f]'
+                                : 'border-b border-b-[#b6c092]'
+                            }`
+                          : 'border-b border-[#e5e5e5]'
+                      }`}
+                    >
+                      {cell.val ? (
+                        <span
+                          aria-label="Yes"
+                          class="inline-flex w-7 h-7 rounded-full bg-[#045a2f] text-white items-center justify-center mx-auto"
+                        >
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span
+                          aria-label="No"
+                          class="inline-flex w-7 h-7 rounded-full border border-[#1d1d1f]/30 text-[#666666] items-center justify-center mx-auto"
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        </span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Legend & Footnote -->
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13.5px] md:text-[14px] text-[#666666]">
+        <div class="flex items-center gap-5">
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-flex w-5 h-5 rounded-full bg-[#045a2f] text-white items-center justify-center">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <span>Yes</span>
+          </span>
+
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-flex w-5 h-5 rounded-full border border-[#1d1d1f]/30 text-[#666666] items-center justify-center">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </span>
+            <span>No</span>
+          </span>
+        </div>
+
+        <p class="text-center sm:text-right">
+          Yum is served with warm water. Compared by food type: dry = kibble, wet = canned.
+        </p>
+      </div>
+
+      <div class="mt-8 md:mt-10 text-center">
+        <Button href="#essentials-section" variant="primary">
+          Shop Freeze-Dried
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

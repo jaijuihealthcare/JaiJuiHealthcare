@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { ProductCarousel } from '@components/islands/ProductCarousel';
+import { DAILY_PICKS_PRODUCTS } from '@data/products';
+---
+
+<section id="daily-picks" class="bg-white py-9 md:py-[44px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="YUM BESTSELLERS" title="Daily Go-To Picks" />
+    <div data-reveal="fade-up">
+      <ProductCarousel client:visible products={DAILY_PICKS_PRODUCTS} />
+    </div>
+  </div>
+</section>

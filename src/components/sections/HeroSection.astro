@@ -1,0 +1,63 @@
+---
+import Button from '@components/ui/Button.astro';
+import { HERO_DATA } from '@data/sections';
+---
+
+<section class="relative w-full bg-[#0f4431] text-white overflow-hidden">
+  <!--
+    Exact responsive hero sizing matching yum.nextsky.co:
+    - Mobile (<768px): --aspect-ratio-mb: 0.5927 (~633px tall on 375px width), centered upper-middle text
+    - Tablet (768..991px): --aspect-ratio: 1.92 (~446px tall), left-aligned text
+    - Desktop/Laptop (>=992px): min-height: calc(100vh - 40px) so the bottom upward cream arch is always visible above the fold on laptop & desktop screens!
+  -->
+  <div class="relative w-full max-md:aspect-[0.5927] md:max-lg:aspect-[1.92] lg:min-h-[calc(100vh-40px)] flex items-start md:items-center">
+    <picture class="absolute inset-0 w-full h-full">
+      <source media="(max-width: 767px)" srcset={HERO_DATA.mobileImage} />
+      <img
+        src={HERO_DATA.desktopImage}
+        alt="Maine Coon cat with Yum pet food bowl"
+        fetchpriority="high"
+        class="w-full h-full object-cover object-bottom md:object-center"
+      />
+    </picture>
+
+    <!-- Subtle contrast gradient on tablet/desktop left side -->
+    <div
+      class="hidden md:block absolute inset-0 bg-gradient-to-r from-[#0a2f22]/50 via-[#0a2f22]/15 to-transparent pointer-events-none"
+    ></div>
+
+    <!-- Hero Content -->
+    <div class="yum-container relative z-10 pt-[104px] pb-12 md:pt-20 md:pb-20 lg:pt-24 lg:pb-24">
+      <div class="max-w-[330px] mx-auto text-center md:mx-0 md:text-left md:max-w-[520px] lg:max-w-[780px]">
+        <p
+          data-reveal="fade-up"
+          data-reveal-delay="0"
+          class="yum-eyebrow text-white/90 mb-3 md:mb-4 tracking-[0.06em]"
+        >
+          {HERO_DATA.eyebrow}
+        </p>
+
+        <h1
+          data-reveal="fade-up"
+          data-reveal-delay="60"
+          class="yum-h0 text-white mb-6 md:mb-8"
+        >
+          {HERO_DATA.headingLine1}
+          <br />
+          {HERO_DATA.headingLine2}
+        </h1>
+
+        <div data-reveal="fade-up" data-reveal-delay="120">
+          <Button
+            href={HERO_DATA.ctaHref}
+            variant="inverseWhite"
+            size="hero"
+            class="min-h-[47px] md:min-h-[52px]"
+          >
+            {HERO_DATA.ctaLabel}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

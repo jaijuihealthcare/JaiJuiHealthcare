@@ -1,0 +1,23 @@
+---
+import WaveDivider from '@components/ui/WaveDivider.astro';
+---
+
+<section class="relative z-20">
+  <!-- Sits OUTSIDE the bg-[#f3f1ea] box so CSS margin-collapse never pulls a flat rectangle behind the curve! -->
+  <WaveDivider variant="hero-curve-out" fill="#f3f1ea" />
+
+  <div class="bg-[#f3f1ea]">
+    <div class="yum-container pt-5 pb-8 md:pt-6 md:pb-12">
+      <div
+        data-reveal="fade-up"
+        class="max-w-[340px] sm:max-w-[520px] lg:max-w-[540px] mx-auto text-center"
+      >
+        <p class="yum-h4 text-[#1d1d1f] leading-[1.36]">
+          Every Yum recipe uses{' '}
+          <span class="text-[#045a2f] not-italic">real, traceable ingredients</span>
+          —no fillers, no guesswork—so your pet thrives every day.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

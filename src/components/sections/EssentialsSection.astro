@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { ProductCarousel } from '@components/islands/ProductCarousel';
+import { ESSENTIALS_PRODUCTS } from '@data/products';
+---
+
+<section id="essentials-section" class="bg-white py-9 md:py-[44px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="BETTER CHOICES" title="Essentials for Cats" />
+    <div data-reveal="fade-up">
+      <ProductCarousel client:visible products={ESSENTIALS_PRODUCTS} />
+    </div>
+  </div>
+</section>

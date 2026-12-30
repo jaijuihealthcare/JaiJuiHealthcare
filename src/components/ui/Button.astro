@@ -1,0 +1,34 @@
+---
+import { buttonVariants, type ButtonVariantProps } from '@utils/variants';
+import { cn } from '@utils/cn';
+
+interface Props extends ButtonVariantProps {
+  href?: string;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+  ariaLabel?: string;
+  [key: string]: any;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'default',
+  class: className,
+  type = 'button',
+  ariaLabel,
+  ...rest
+} = Astro.props;
+
+const classes = cn(buttonVariants({ variant, size }), className);
+---
+
+{href ? (
+  <a href={href} class={classes} aria-label={ariaLabel} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} aria-label={ariaLabel} {...rest}>
+    <slot />
+  </button>
+)}

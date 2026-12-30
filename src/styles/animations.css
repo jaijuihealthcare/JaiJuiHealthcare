@@ -1,0 +1,220 @@
+:root {
+  /* Exact 20-period sine wave SVGs extracted from yum.nextsky.co <head> (filled with #f3f1ea) */
+  --yum-wave-cream-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1970.4 10' preserveAspectRatio='none'%3E%3Cpath fill='%23f3f1ea' d='M0 0c23.6 0 25.66 7.91 49.26 7.91s25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91h1V11H0Z'/%3E%3C/svg%3E");
+  --yum-wave-cream-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1970.4 10' preserveAspectRatio='none'%3E%3Cg transform='matrix(1 0 0 -1 0 10)'%3E%3Cpath fill='%23f3f1ea' d='M0 0c23.6 0 25.66 7.91 49.26 7.91s25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91 25.66 7.91 49.26 7.91 25.66-7.91 49.26-7.91h1V11H0Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.yum-scallop-wave-top {
+  width: 100%;
+  height: 5px;
+  margin-top: -4px;
+  background-image: var(--yum-wave-cream-top);
+  background-repeat: repeat-x;
+  background-position: left top;
+  background-size: 800.77px 5px;
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.yum-scallop-wave-bottom {
+  width: 100%;
+  height: 5px;
+  margin-bottom: -4px;
+  background-image: var(--yum-wave-cream-bottom);
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: 800.77px 5px;
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .yum-scallop-wave-top {
+    height: 11px;
+    margin-top: -10px;
+    background-size: 1970.4px 11px;
+  }
+
+  .yum-scallop-wave-bottom {
+    height: 11px;
+    margin-bottom: -10px;
+    background-size: 1970.4px 11px;
+  }
+}
+
+/* Top fixed page-load progress bar (.progress-load-page parity) */
+.yum-load-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-brand-primary);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.45s var(--ease-yum), opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Zero-JS Scroll Reveal (<motion-effect> parity) */
+[data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.7s var(--ease-yum),
+    transform 0.7s var(--ease-yum);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-reveal="zoom-out-small"] {
+  transform: scale(1.04);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* 0.55s Left-to-Right Animated Underline Sweep (.border-animation parity) */
+.yum-underline-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.55s var(--ease-yum), color 0.25s ease;
+}
+
+.yum-underline-link:hover,
+.group:hover .yum-underline-group {
+  background-size: 100% 1px;
+}
+
+.yum-underline-always {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  transition: background-size 0.45s var(--ease-yum), opacity 0.25s ease;
+}
+
+.yum-underline-always:hover {
+  background-size: 0% 1px;
+}
+
+/* Product Card Hover Image Crossfade (0.3s) + Scale(1.06) Zoom (0.5s) */
+.yum-product-media .yum-img-primary {
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.5s var(--ease-yum);
+}
+
+.yum-product-media .yum-img-secondary {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.5s var(--ease-yum);
+}
+
+@media (hover: hover) and (min-width: 1025px) {
+  .yum-product-media:hover .yum-img-primary.has-secondary {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .yum-product-media:hover .yum-img-primary:not(.has-secondary),
+  .yum-product-media:hover .yum-img-secondary {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1.06);
+  }
+}
+
+/* Continuous Horizontal Marquee (.scrolling_image parity) */
+@keyframes yum-ticker-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.yum-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: yum-ticker-left 22s linear infinite;
+}
+
+.yum-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.yum-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Continuous 15s Rotating Circular Text Seal */
+@keyframes yum-rotate-seal {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.yum-rotating-seal {
+  animation: yum-rotate-seal 15s linear infinite;
+}
+
+/* Subtle Sparkle Pulse on Nav "Find Their Food" */
+@keyframes yum-sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.yum-sparkle-icon {
+  animation: yum-sparkle 2.6s ease-in-out infinite;
+}
+
+/* Image zoom helper for blog / category cards */
+.yum-zoom-card img {
+  transition: transform 0.55s var(--ease-yum);
+}
+
+.yum-zoom-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Hide scrollbar utility for horizontal pill tabs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

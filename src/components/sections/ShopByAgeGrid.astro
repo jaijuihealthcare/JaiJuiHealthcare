@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { AgeCategoriesResponsive } from '@components/islands/ResponsiveSwipers';
+import { AGE_CATEGORIES } from '@data/sections';
+---
+
+<section id="shop-by-age" class="bg-white pt-12 pb-9 md:pt-[72px] md:pb-[48px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="SHOP BY AGE" title="Love at Every Age" />
+    <div data-reveal="fade-up">
+      <AgeCategoriesResponsive client:visible categories={AGE_CATEGORIES} />
+    </div>
+  </div>
+</section>

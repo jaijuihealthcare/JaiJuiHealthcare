@@ -1,0 +1,26 @@
+---
+import WaveDivider from '@components/ui/WaveDivider.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { StickyFlavorSwap } from '@components/islands/StickyFlavorSwap';
+import { STICKY_FLAVORS } from '@data/sections';
+---
+
+<section class="relative z-20">
+  <!-- Sits OUTSIDE bg-[#f3f1ea] so its transparent wave valleys reveal the #ffffff white section above! -->
+  <WaveDivider variant="scallop-wave-top" />
+
+  <div class="bg-[#f3f1ea]">
+    <div class="yum-container py-12 md:py-[68px]">
+      <SectionHeader
+        eyebrow="WHAT PETS CRAVE"
+        title="Flavors They'll Love"
+        description="Every pet has a favorite. Explore wholesome recipes made with real ingredients and flavors they naturally crave."
+      />
+
+      <StickyFlavorSwap client:visible flavors={STICKY_FLAVORS} />
+    </div>
+  </div>
+
+  <!-- Sits OUTSIDE bg-[#f3f1ea] so its transparent wave valleys reveal the #ffffff white section below! -->
+  <WaveDivider variant="scallop-wave-bottom" />
+</section>

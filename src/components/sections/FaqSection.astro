@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { FaqAccordion } from '@components/islands/FaqAccordion';
+import { FAQ_ITEMS } from '@data/reviewsAndFaqs';
+---
+
+<section id="faq-section" class="bg-white py-10 md:py-[48px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="HERE TO HELP" title="How Can We Help?" />
+    <div data-reveal="fade-up">
+      <FaqAccordion client:visible faqs={FAQ_ITEMS} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import Button from '@components/ui/Button.astro';
+import { DISCOVERY_BOX_DATA } from '@data/sections';
+---
+
+<section id="discovery-box" class="bg-white py-8 md:py-[44px]">
+  <div class="yum-container">
+    <div
+      data-reveal="fade-up"
+      class="rounded-[20px] overflow-hidden bg-[#ece7da] grid grid-cols-1 lg:grid-cols-12 items-center"
+    >
+      <!-- Copy Panel: Second on Mobile/Tablet (<1025px), Left 50% on Desktop (>=1025px) -->
+      <div class="lg:col-span-6 px-5 py-8 sm:p-10 lg:px-[84px] lg:py-[56px] order-2 lg:order-1">
+        <p class="yum-eyebrow text-[#444444] mb-2.5">
+          {DISCOVERY_BOX_DATA.eyebrow}
+        </p>
+        <h2 class="yum-h2 text-[#1d1d1f] mb-3.5">
+          {DISCOVERY_BOX_DATA.title}
+        </h2>
+        <p class="text-[15.5px] md:text-[16px] text-[#444444] leading-[1.65] mb-6 max-w-[460px]">
+          {DISCOVERY_BOX_DATA.description}
+        </p>
+
+        <ul class="space-y-3 mb-7">
+          {DISCOVERY_BOX_DATA.bullets.map((bullet) => (
+            <li class="flex items-center gap-3 text-[15px] md:text-[15.5px] font-medium text-[#1d1d1f]">
+              <span class="w-5 h-5 rounded-full bg-[#045a2f] text-white flex items-center justify-center shrink-0">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        <Button
+          href={DISCOVERY_BOX_DATA.ctaHref}
+          variant="primary"
+          class="w-full lg:w-auto"
+        >
+          {DISCOVERY_BOX_DATA.ctaLabel}
+        </Button>
+      </div>
+
+      <!-- Image Panel: First on Mobile/Tablet (<1025px), Right 50% on Desktop (>=1025px) -->
+      <div class="lg:col-span-6 h-full order-1 lg:order-2">
+        <img
+          src={DISCOVERY_BOX_DATA.image}
+          alt={DISCOVERY_BOX_DATA.title}
+          loading="lazy"
+          class="w-full h-full object-cover aspect-[1.16] lg:aspect-auto lg:min-h-[520px]"
+        />
+      </div>
+    </div>
+  </div>
+</section>

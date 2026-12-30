@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { BlogArticlesResponsive } from '@components/islands/ResponsiveSwipers';
+import { BLOG_ARTICLES } from '@data/sections';
+---
+
+<section id="blog-tips" class="bg-white py-10 md:py-[48px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="PET PARENT GUIDE" title="Tips for Happier Pets" />
+    <div data-reveal="fade-up">
+      <BlogArticlesResponsive client:visible articles={BLOG_ARTICLES} />
+    </div>
+  </div>
+</section>

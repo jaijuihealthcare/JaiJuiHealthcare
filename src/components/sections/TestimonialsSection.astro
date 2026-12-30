@@ -1,0 +1,17 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { TestimonialSlider } from '@components/islands/TestimonialSlider';
+import { TESTIMONIALS } from '@data/reviewsAndFaqs';
+---
+
+<section class="bg-white py-10 md:py-[48px]">
+  <div class="yum-container">
+    <SectionHeader
+      eyebrow="TRUSTED BY 17K+ FAMILIES"
+      title="What Pet Parents Say"
+    />
+    <div data-reveal="fade-up">
+      <TestimonialSlider client:visible testimonials={TESTIMONIALS} />
+    </div>
+  </div>
+</section>

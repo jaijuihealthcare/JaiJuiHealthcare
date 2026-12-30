@@ -1,0 +1,23 @@
+---
+import { MARQUEE_LOGOS } from '@data/sections';
+const repeatedLogos = [...MARQUEE_LOGOS, ...MARQUEE_LOGOS, ...MARQUEE_LOGOS];
+---
+
+<section class="bg-white py-6 md:py-8 overflow-hidden">
+  <div class="yum-container">
+    <div class="yum-marquee-mask overflow-hidden w-full">
+      <div class="yum-marquee-track items-center gap-[60px]">
+        {repeatedLogos.map((logo, idx) => (
+          <div class="w-[180px] sm:w-[210px] h-[68px] flex items-center justify-center shrink-0">
+            <img
+              src={logo.imageUrl}
+              alt={idx < MARQUEE_LOGOS.length ? logo.alt : ''}
+              loading="lazy"
+              class="max-h-[56px] w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

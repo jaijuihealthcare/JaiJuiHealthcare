@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/instrument-sans/wght-italic.css';
+import '@styles/global.css';
+
+import { AnnouncementBar } from '@components/layout/AnnouncementBar';
+import { SiteHeader } from '@components/layout/SiteHeader';
+import { MobileBottomNav } from '@components/layout/MobileBottomNav';
+import SiteFooter from '@components/layout/SiteFooter.astro';
+import { BackToTop } from '@components/layout/BackToTop';
+import { OverlayManager } from '@components/islands/OverlayManager';
+import { ANNOUNCEMENT_ITEMS } from '@data/navigation';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Yum Shopify Theme – Yum Preset',
+  description = 'Every Yum recipe uses real, traceable ingredients—no fillers, no guesswork—so your pet thrives every day.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://yum.nextsky.co" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-[#444444]">
+    <!-- Top Fixed Page-Load Progress Bar (.progress-load-page parity) -->
+    <div id="yum-page-load-bar" class="yum-load-bar" aria-hidden="true"></div>
+
+    <!-- 0. Top Sage Announcement Bar (#cdd7a9 vertical ticker) -->
+    <AnnouncementBar client:load items={ANNOUNCEMENT_ITEMS} />
+
+    <!-- 1. Smart Sticky Site Header (Transparent over Hero → Scroll-Up Solid #fff) -->
+    <SiteHeader client:load />
+
+    <!-- 2–22. Modular Landing Page Body -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- 23. Deep Forest Green Footer (#0f4431 + Top Concave Arch + Giant YUM! Wordmark) -->
+    <SiteFooter />
+
+    <!-- Fixed Mobile Bottom Navigation Bar (<768px) + Global Overlays + Floating Scroll-to-Top -->
+    <MobileBottomNav client:idle />
+    <OverlayManager client:idle />
+    <BackToTop client:idle />
+
+    <script>
+      import { initPageMotion } from '../scripts/revealObserver';
+      initPageMotion();
+      document.addEventListener('astro:page-load', initPageMotion);
+    </script>
+  </body>
+</html>

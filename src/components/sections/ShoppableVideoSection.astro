@@ -1,0 +1,18 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { VideoCarousel } from '@components/islands/VideoCarousel';
+import { SHOPPABLE_VIDEOS } from '@data/sections';
+---
+
+<section class="bg-white pt-10 pb-12 md:pt-[48px] md:pb-[64px] overflow-hidden">
+  <div class="yum-container">
+    <SectionHeader
+      eyebrow="SHARED BY PET PARENTS"
+      title="Yum in Their Everyday"
+    />
+  </div>
+
+  <div data-reveal="fade-up" class="yum-container">
+    <VideoCarousel client:visible videos={SHOPPABLE_VIDEOS} />
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import WaveDivider from '@components/ui/WaveDivider.astro';
+import { QualityStampsResponsive } from '@components/islands/ResponsiveSwipers';
+import { QUALITY_STAMPS } from '@data/sections';
+---
+
+<section class="relative z-20">
+  <div class="bg-[#f3f1ea]">
+    <div class="yum-container pt-2 pb-10 md:pb-14">
+      <div data-reveal="fade-up">
+        <QualityStampsResponsive client:visible stamps={QUALITY_STAMPS} />
+      </div>
+    </div>
+  </div>
+
+  <!-- Sits OUTSIDE bg-[#f3f1ea] so its transparent wave valleys reveal the #ffffff white section below! -->
+  <WaveDivider variant="scallop-wave-bottom" />
+</section>

@@ -1,0 +1,42 @@
+---
+import { FoodFinderForm } from '@components/islands/FoodFinderForm';
+import { FOOD_FINDER_DATA } from '@data/sections';
+---
+
+<section id="food-finder" class="bg-white py-8 md:py-[44px]">
+  <div class="yum-container">
+    <div
+      data-reveal="fade-up"
+      class="rounded-[20px] overflow-hidden bg-[#ece7da] grid grid-cols-1 lg:grid-cols-12"
+    >
+      <!-- Top (Mobile/Tablet) / Left 50% (Desktop >=1025px) Overhead Photo -->
+      <div class="lg:col-span-6 aspect-[1.16] lg:aspect-auto lg:min-h-[560px] overflow-hidden bg-[#dddad0]">
+        <img
+          src={FOOD_FINDER_DATA.image}
+          alt={FOOD_FINDER_DATA.title}
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Bottom (Mobile/Tablet) / Right 50% (Desktop >=1025px) Form Panel -->
+      <div class="lg:col-span-6 px-5 py-8 sm:p-10 lg:p-16 flex flex-col items-center justify-center">
+        <div class="text-center mb-6 md:mb-8 max-w-[440px]">
+          <p class="yum-eyebrow text-[#444444] mb-2.5">
+            {FOOD_FINDER_DATA.eyebrow}
+          </p>
+          <h2 class="yum-h2 text-[#1d1d1f]">
+            {FOOD_FINDER_DATA.title}
+          </h2>
+        </div>
+
+        <FoodFinderForm
+          client:visible
+          lifeStages={FOOD_FINDER_DATA.lifeStages}
+          foodTypes={FOOD_FINDER_DATA.foodTypes}
+          careNeeds={FOOD_FINDER_DATA.careNeeds}
+        />
+      </div>
+    </div>
+  </div>
+</section>

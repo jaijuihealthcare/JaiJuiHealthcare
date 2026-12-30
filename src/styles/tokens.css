@@ -1,0 +1,46 @@
+:root {
+  /* Typography */
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Brand & Accent Colors (Audited from yum.nextsky.co) */
+  --color-brand-primary: #045a2f;
+  --color-brand-deep: #0f4431;
+  --color-brand-spruce: #1f473e;
+  --color-hero-sage: #465a3e;
+  --color-accent-sage: #cdd7a9;
+  --color-accent-sage-border: #b6c092;
+
+  /* Surfaces & Backgrounds */
+  --color-bg-page: #ffffff;
+  --color-bg-cream: #f3f1ea;
+  --color-bg-beige: #ece7da;
+  --color-bg-offwhite: #f2efe6;
+  --color-bg-tile: #f5f5f5;
+
+  /* Text Colors */
+  --color-text-heading: #1d1d1f;
+  --color-text-body: #444444;
+  --color-text-muted: #666666;
+  --color-text-footer: #c1dcc7;
+  --color-text-inverse: #ffffff;
+
+  /* Semantic & Feedback */
+  --color-rating-star: #ff9c05;
+  --color-price-sale: #c03e35;
+
+  /* Borders */
+  --color-border-default: #e5e5e5;
+  --color-border-beige: #dddad0;
+  --color-border-cream: #e0e0e0;
+  --color-border-footer: rgba(255, 255, 255, 0.08);
+
+  /* Layout & Radii */
+  --container-max: 1452px; /* 1392px inner + 2 * 30px desktop gutter */
+  --radius-card: 20px;
+  --radius-pill: 30px;
+  --radius-thumb: 12px;
+
+  /* Easing Curves */
+  --ease-yum: cubic-bezier(0.2, 0.75, 0.5, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}

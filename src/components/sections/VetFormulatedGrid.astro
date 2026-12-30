@@ -1,0 +1,18 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { VetExpertsResponsive } from '@components/islands/ResponsiveSwipers';
+import { VET_EXPERTS } from '@data/sections';
+---
+
+<section class="bg-white pt-12 pb-9 md:pt-[72px] md:pb-[48px]">
+  <div class="yum-container">
+    <SectionHeader
+      eyebrow="EXPERT FORMULATED"
+      title="Vet-Formulated Nutrition"
+    />
+
+    <div data-reveal="fade-up">
+      <VetExpertsResponsive client:visible vets={VET_EXPERTS} />
+    </div>
+  </div>
+</section>

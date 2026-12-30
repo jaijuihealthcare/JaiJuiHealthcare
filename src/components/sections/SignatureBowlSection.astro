@@ -1,0 +1,14 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { BowlBenefitTabs } from '@components/islands/BowlBenefitTabs';
+import { BOWL_TABS } from '@data/sections';
+---
+
+<section id="signature-bowls" class="bg-white py-10 md:py-[50px]">
+  <div class="yum-container">
+    <SectionHeader eyebrow="YUM SIGNATURES" title="Better Every Bowl" />
+    <div data-reveal="fade-up">
+      <BowlBenefitTabs client:visible tabs={BOWL_TABS} />
+    </div>
+  </div>
+</section>

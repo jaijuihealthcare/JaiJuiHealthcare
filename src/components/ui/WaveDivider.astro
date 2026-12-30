@@ -1,0 +1,79 @@
+---
+import { cn } from '@utils/cn';
+
+interface Props {
+  variant:
+    | 'hero-curve-out'
+    | 'scallop-wave-top'
+    | 'scallop-wave-bottom'
+    | 'footer-curve-in';
+  fill?: string;
+  class?: string;
+}
+
+const { variant, fill, class: className } = Astro.props;
+---
+
+{/* 1. Exact Hero Bottom Upward Cream Arch (.divider-top--curve-out from yum.nextsky.co) */}
+{variant === 'hero-curve-out' && (
+  <div
+    aria-hidden="true"
+    class={cn(
+      'relative z-20 w-full h-[16px] -mt-[16px] md:h-[80px] md:-mt-[80px] pointer-events-none select-none',
+      className
+    )}
+    style={`color: ${fill ?? '#f3f1ea'};`}
+  >
+    <svg
+      viewBox="0 0 1920 80"
+      preserveAspectRatio="none"
+      focusable="false"
+      class="absolute top-0 left-0 block w-full h-[calc(100%+1px)] border-b border-current"
+    >
+      <path
+        d="M0 80C736 -26.667 1184 -26.667 1920 80V85H0Z"
+        fill="currentColor"
+      />
+    </svg>
+  </div>
+)}
+
+{/* 2. Exact Repeating Multi-Scallop Sine Wave Top Edge (--divider-wave-top from yum.nextsky.co) */}
+{variant === 'scallop-wave-top' && (
+  <div
+    aria-hidden="true"
+    class={cn('yum-scallop-wave-top select-none', className)}
+  />
+)}
+
+{/* 3. Exact Repeating Multi-Scallop Sine Wave Bottom Edge (--divider-wave-bottom from yum.nextsky.co) */}
+{variant === 'scallop-wave-bottom' && (
+  <div
+    aria-hidden="true"
+    class={cn('yum-scallop-wave-bottom select-none', className)}
+  />
+)}
+
+{/* 4. Exact Footer Top Concave Inward Arch (.divider-top--curve-in from yum.nextsky.co) */}
+{variant === 'footer-curve-in' && (
+  <div
+    aria-hidden="true"
+    class={cn(
+      'relative z-20 w-full h-[16px] -mt-[16px] md:h-[80px] md:-mt-[80px] pointer-events-none select-none',
+      className
+    )}
+    style={`color: ${fill ?? '#0f4431'};`}
+  >
+    <svg
+      viewBox="0 0 1920 80"
+      preserveAspectRatio="none"
+      focusable="false"
+      class="absolute top-0 left-0 block w-full h-[calc(100%+1px)] border-b border-current"
+    >
+      <path
+        d="M0 0C736 106.667 1184 106.667 1920 0V85H0Z"
+        fill="currentColor"
+      />
+    </svg>
+  </div>
+)}

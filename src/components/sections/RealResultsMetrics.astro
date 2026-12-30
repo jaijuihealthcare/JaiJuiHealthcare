@@ -1,0 +1,15 @@
+---
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import { MetricsCounter } from '@components/islands/MetricsCounter';
+import { RESULTS_METRICS } from '@data/sections';
+---
+
+<section class="bg-white pt-6 pb-12 md:pt-8 md:pb-[92px]">
+  <div class="yum-container">
+    <SectionHeader
+      eyebrow="BASED ON 17K+ CAT PARENTS"
+      title="Real Results for Cats"
+    />
+    <MetricsCounter client:visible metrics={RESULTS_METRICS} />
+  </div>
+</section>
